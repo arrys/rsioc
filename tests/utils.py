@@ -1,3 +1,5 @@
+import os
+import runpy
 from pathlib import Path
 import zipfile
 import shutil
@@ -31,3 +33,11 @@ class TemporaryTemplatedPath:
 class TemporaryPath(TemporaryTemplatedPath):
     def __init__(self, path: Path | str, remove_after_completion: bool = True):
         super().__init__(None, path if isinstance(path, Path) else Path(path), remove_after_completion)
+
+def run_module(path_to_script: Path):
+    original_cwd = Path.cwd()
+    try:
+        os.chdir(path_to_script)
+        runpy.run_path(str(path_to_script))
+    finally:
+        os.chdir(original_cwd)
