@@ -25,7 +25,7 @@ license = {file = "LICENSE"}
 keywords = ["robotics", "trustworthiness", "self-adaptive", "model-based", "robosapiens"]
 
 dependencies = [
-    "rsio>=0.4",
+#    "rsio>=0.4",
 ]
 
 [project.optional-dependencies]
