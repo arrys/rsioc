@@ -11,7 +11,7 @@ authors = [
 	{name = "Bert Van Acker", email = "Bert.VanAcker@uantwerpen.be"},
 	{name = "Sahar Nasimi Nezhad", email = "Sahar.NasimiNezhad@uantwerpen.be"},
 ]
-readme = "README.md"
+readme = "README.rst"
 requires-python = ">=3.12"
 classifiers = [
     "Intended Audience :: Developers",
