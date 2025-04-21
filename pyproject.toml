@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools", "wheel", "uv_build"]
+build-backend = "uv_build"
+
+[project]
+name = "rsio-client"
+version = "0.1.0"
+description = "robosapiensIO client."
+authors = [
+    {name = "Arkadiusz Michał Ryś", email = "Arkadiusz.Michal.Rys@gmail.com"},
+	{name = "Bert Van Acker", email = "Bert.VanAcker@uantwerpen.be"},
+	{name = "Sahar Nasimi Nezhad", email = "Sahar.NasimiNezhad@uantwerpen.be"},
+]
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+]
+license = {file = "LICENSE"}
+keywords = ["robotics", "trustworthiness", "self-adaptive", "model-based", "robosapiens"]
+
+dependencies = [
+    "rsio>=0.4",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+doc = [
+    "sphinx",
+    "sphinx-rtd-theme",
+]
+dev = [
+    "ruff",
+    "invoke",
+    "pyinstaller",
+]
+
+[project.urls]
+source = "https://git.rys.one/phd/robosapiens/rsio-client"
+Homepage = "https://git.rys.one/phd/robosapiens/rsio-client"
+
+[project.scripts]
+rsc = "rsio_client.__main__:main"
+
+[tool.uv]
+dev-dependencies = [
+    "ruff",
+    "invoke",
+    "pyinstaller",
+]
+extra-index-url = ["https://pip:glpat-aq2VpazxthkoqZ9b3bDz@git.rys.one/api/v4/groups/phd/-/packages/pypi/simple"]
+
+[tool.pytest.ini_options]
+markers = [
+    "long: marks tests as long-running (deselect with '-m \"not long\"')"
+]
+addopts = "-m 'not long'" # pytest -m "long or not long" to run all tests
