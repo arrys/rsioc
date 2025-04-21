@@ -3,9 +3,9 @@ import logging
 import json
 import uuid
 from datetime import datetime
-from rpclpy.CommunicationManager import CommunicationManager
-from rpclpy.KnowledgeManager import KnowledgeManager
-from rpclpy.LoggingAndTracking import LoggingAndTrackingHandler
+from rsio_client.CommunicationManager import CommunicationManager
+from rsio_client.KnowledgeManager import KnowledgeManager
+from rsio_client.LoggingAndTracking import LoggingAndTrackingHandler
 
 # ---------------------------------------------------------------------------
 # Configuration Keys
