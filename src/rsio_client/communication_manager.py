@@ -27,7 +27,7 @@ class CommunicationManager:
                 if 'property' in item and 'name' in item['property']:
                     self.mqtt_subscribe_topics.append(item['property']['name'])
 
-        # Get publish topic list from the config file 
+        # Get publish topic list from the config file
         if 'eventOut' in config and 'properties' in config['eventIn']:
             properties = config['eventOut']['properties']
             for item in properties:
@@ -38,7 +38,7 @@ class CommunicationManager:
 
         # self.ros2_subscribe_topics = self.config.get("ros2_subscribe_topics", [])  # Commented out for now
         # self.ros2_publish_topics = self.config.get("ros2_publish_topics", [])  # Commented out for now
-        
+
 
 
     ### Event Registration and Handling ###
@@ -66,7 +66,7 @@ class CommunicationManager:
             self.event_callbacks[event_key] = []
         self.event_callbacks[event_key].append(callback)
         self.logger.info(f"Registered callback for event: {event_key}")
-        
+
     def send(self, topic, message = "TRUE"):
         """Publish an event to an MQTT topic."""
         if topic in self.mqtt_publish_topics:
@@ -91,11 +91,11 @@ class CommunicationManager:
         """Initialize MQTT subscriptions based on the config file."""
         self.mqtt_client.on_message = self.on_mqtt_message
         self.mqtt_client.connect(self.config['mqtt_broker'], self.config['mqtt_port'])
-        
+
         for topic in self.mqtt_subscribe_topics:
             self.mqtt_client.subscribe(topic)
             self.logger.info(f"Subscribed to MQTT topic: {topic}")
-        
+
         self.mqtt_client.loop_start()
 
     def on_mqtt_message(self, client, userdata, message):
@@ -103,7 +103,7 @@ class CommunicationManager:
         payload = message.payload.decode("utf-8")
         topic = message.topic
         self.logger.info(f"Received MQTT message: {payload} on topic: {topic}")
-        
+
         # Trigger any registered callbacks for this topic
         self.trigger_callbacks(topic, payload)
 
@@ -121,7 +121,7 @@ class CommunicationManager:
         """Initialize Redis and subscribe to keys."""
         self.redis_client = redis.StrictRedis(host=self.config['redis_host'], port=self.config['redis_port'], db=0)
         self.pubsub = self.redis_client.pubsub()
-        
+
         for key in self.redis_keys:
             self.pubsub.subscribe(key)
             self.logger.info(f"Subscribed to Redis key: {key}")
@@ -141,7 +141,7 @@ class CommunicationManager:
         key = message['channel'].decode('utf-8')
         data = message['data']
         self.logger.info(f"Received Redis message on key {key}: {data}")
-        
+
         # Store the message in knowledge
         self.knowledge.write(key, data)
 
