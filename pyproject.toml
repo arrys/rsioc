@@ -52,8 +52,8 @@ dev = [
 ]
 
 [project.urls]
-source = "https://git.rys.one/phd/robosapiens/rsio-client"
-Homepage = "https://git.rys.one/phd/robosapiens/rsio-client"
+source = "https://git.rys.app/phd/robosapiens/rsio-client"
+Homepage = "https://git.rys.app/phd/robosapiens/rsio-client"
 
 [project.scripts]
 rsc = "rsio_client.__main__:main"
@@ -65,8 +65,8 @@ dev-dependencies = [
     "pyinstaller",
 ]
 extra-index-url = [
-    "https://pip:rys-Rps1D5WhCGDzRDAXyz2b@git.rys.one/api/v4/groups/phd/-/packages/pypi/simple", # Expires 2026-08
-    "https://pip:glpat-aq2VpazxthkoqZ9b3bDz@git.rys.one/api/v4/groups/phd/-/packages/pypi/simple", # Expires 2025-08
+    "https://pip:rys-Rps1D5WhCGDzRDAXyz2b@git.rys.app/api/v4/groups/phd/-/packages/pypi/simple", # Expires 2026-08
+    "https://pip:glpat-aq2VpazxthkoqZ9b3bDz@git.rys.app/api/v4/groups/phd/-/packages/pypi/simple", # Expires 2025-08
 ]
 
 [tool.uv.sources]
